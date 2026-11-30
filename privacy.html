@@ -27,15 +27,33 @@
     <h2>Privacy policy</h2>
 
     <h3>The short version</h3>
-    <p>We don't store your emails. We forward them and keep only basic delivery info (sender, subject, time) for 30 days. That's the whole idea of Alias Mail, and it's what the app shows you too.</p>
+    <p>We don't store the content of your emails. We forward them and keep only basic delivery metadata — who sent it, the subject, when it arrived and whether it forwarded successfully — for 30 days. That's the whole idea of Alias Mail, and it's what the app shows you too.</p>
 
     <h3>What we collect</h3>
     <ul>
       <li><strong>Your sign-in address</strong> — the email you sign in with and where your aliases forward. You can change it any time in the app.</li>
       <li><strong>Your aliases</strong> — the addresses you create, their label, category and expiry.</li>
-      <li><strong>Delivery metadata</strong> — for forwarded mail we keep the sender, subject and time received for 30 days so the app can show you an alias's history. The email content itself is forwarded and not stored.</li>
-      <li><strong>Delivery health</strong> — bounce and complaint counts per alias so we can disable an alias that can't be delivered to. These counters are kept with the alias and disappear when it does.</li>
+      <li><strong>Delivery metadata</strong> — for each forwarded email we keep the sender's address and display name, the subject, the time received, the recipient alias, the message size and the delivery result (including a short error note if delivery failed), for 30 days. The email content itself is forwarded and never stored.</li>
+      <li><strong>Alias history</strong> — each alias also shows the sender and time of its most recent email. This is kept for as long as the alias exists and goes when the alias is killed or your account is deleted.</li>
+      <li><strong>Delivery health</strong> — bounce and complaint counts per alias so we can disable an alias that can't be delivered to, and simple per-account counters (daily and monthly) to enforce plan limits. These are kept with your account and disappear when it does.</li>
     </ul>
+
+    <h3>Security records</h3>
+    <p>To run sign-in and abuse protection we keep a few short-lived records:</p>
+    <ul>
+      <li><strong>Sign-in codes</strong> are sent as one-time 6-digit codes and stored only as salted, peppered hashes. A code is unusable 10 minutes after it is issued and is deleted when used or replaced. We keep no passwords.</li>
+      <li><strong>Failed sign-in records</strong> — if a sign-in code repeatedly fails delivery, we keep the email address, the reason and the time so we can rate-limit retries (for at most 7 days, deleted after 14 days at the latest).</li>
+      <li><strong>App-integrity checks</strong> — sign-in requests carry a Google Play Integrity proof; we keep the request's one-time hash and email for 24 hours purely to block replays.</li>
+      <li><strong>Browser-extension pairing</strong> — pairing codes and extension credentials are stored only as hashes; pairing codes die within minutes and extension tokens are deleted within 7 days of expiring or being revoked.</li>
+    </ul>
+
+    <h3>Service providers</h3>
+    <p>Alias Mail runs on Cloudflare (app hosting, database and email forwarding). Beyond our own infrastructure we use:</p>
+    <ul>
+      <li><strong>Sentry (crash diagnostics).</strong> Release builds of the app send crash reports to Sentry (EU region). Personal information is off: email addresses and sign-in tokens are stripped before sending, and reports carry at most your opaque account ID — never your email. Sentry keeps reports per its own retention policy.</li>
+      <li><strong>RevenueCat and Google Play (purchases).</strong> Plus subscriptions are billed through Google Play Billing and managed via RevenueCat. Purchase records are associated with your Alias Mail account ID. We never see your card details. Records held by RevenueCat and Google are retained by them under their own policies and may persist after you delete your Alias Mail account.</li>
+    </ul>
+    <p>We have <strong>no ads, no analytics and no ad trackers</strong> in the app or on this site. The providers above exist for crash diagnostics and purchase processing only — nothing is used to profile you or for advertising, and we never sell data.</p>
 
     <h3>What we never do</h3>
     <ul>
@@ -45,14 +63,15 @@
     </ul>
 
     <h3>Sign-in</h3>
-    <p>Signing in uses a one-time 6-digit code sent to your address. Codes are sent from <strong>noreply@auth.aliasmail.app</strong> and expire quickly. We keep no passwords.</p>
+    <p>Signing in uses a one-time 6-digit code sent to your address. Codes are sent from <strong>noreply@auth.aliasmail.app</strong> and expire within 10 minutes. We keep no passwords.</p>
 
     <h3>Deleting your data</h3>
-    <p>Deleting your account in the app (<strong>Settings → Account → Delete account</strong>) removes your account, all aliases and their history immediately. Addresses are retired and never reused. See <a href="delete-account.html">how to delete your account</a>, or email <strong>support@aliasmail.app</strong>.</p>
+    <p>Deleting your account in the app (<strong>Settings → Account → Delete account</strong>, or at <a href="delete-account.html">aliasmail.app/delete-account</a>) immediately and permanently removes your account, aliases, message history, security records and counters. We don't keep a grace-period copy. Addresses are retired and never reused — we keep only the retired address string itself, with no link to you. See <a href="delete-account.html">how to delete your account</a>, or email <strong>support@aliasmail.app</strong>.</p>
+    <p>Two things are kept by third parties under their own policies: purchase records held by RevenueCat and Google, and crash reports already delivered to Sentry. Also note that <strong>deleting your account does not cancel an active subscription</strong> — cancel Plus any time in Google Play (Play Store → Subscriptions).</p>
 
     <h3>Contact</h3>
     <p>Questions about this policy: <strong>support@aliasmail.app</strong>.</p>
-    <p class="updated">Last updated: 12 November 2026</p>
+    <p class="updated">Last updated: 30 November 2026</p>
   </main>
 
   <footer class="site-footer">
